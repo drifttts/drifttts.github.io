@@ -125,8 +125,10 @@ footer{padding:36px 24px 64px;color:var(--ink-2);font-size:14px;text-align:cente
     <div class="links">
       <a class="muted" href="#" aria-disabled="true">
         <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h8"/></svg>Paper (coming soon)</a>
-      <a class="muted" href="#" aria-disabled="true">
-        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>arXiv (coming soon)</a>
+      <a href="https://arxiv.org/abs/2610.22960">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>arXiv</a>
+      <a href="https://github.com/jvkceberg/DriftTTS">
+        <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
       <a href="#samples">
         <svg viewBox="0 0 24 24"><path d="M3 12h3l3-8 4 16 3-8h5"/></svg>Listen</a>
     </div>
@@ -138,7 +140,7 @@ footer{padding:36px 24px 64px;color:var(--ink-2);font-size:14px;text-align:cente
   <div class="wrap">
     <h2>Abstract</h2>
     <div class="prose">
-      <p>Text-to-speech models built on score matching and flow matching produce natural speech, but only by calling the decoder many times, which makes synthesis slow. Existing ways to cut the number of calls either distill from a multi-step teacher or add a stage on top of a pretrained model, leaving single-step TTS without a pretrained TTS model unexplored. We question whether pretraining a TTS model is necessary, and propose DriftTTS, which adopts generative drifting, an objective that moves iterative sampling from inference into training. Drifting assumes samples of fixed shape, whereas speech has variable length; we address this issue with segment drifting. On LJSpeech, DriftTTS matches the multi-step quality of Matcha-TTS and RapFlow-TTS in a single decoder call, while being faster. To our knowledge, this is the first application of generative drifting to text-to-speech.</p>
+      <p>Text-to-speech models built on score matching and flow matching produce natural speech, but only by calling the decoder many times, which makes synthesis slow. Existing approaches to reducing the NFE of iterative generative TTS involve multiple training stages, leaving a one-stage approach to single-step TTS unexplored. We ask whether a single stage is truly insufficient, and propose DriftTTS, which adopts generative drifting, an objective that moves iterative sampling from inference into training. Drifting assumes samples of fixed shape, whereas speech has variable length; we address this issue with segment drifting. On LJSpeech, DriftTTS matches the multi-step quality of Matcha-TTS and RapFlow-TTS in a single decoder call, while being faster. To our knowledge, this is the first application of generative drifting to text-to-speech.</p>
     </div>
     <figure>
       <img src="static/img/mel_contours.png" alt="Contour plots of target and generated mel distributions at epoch 1, 15, 25, and 100. The generated contours move onto the target contours as training proceeds." width="1011" height="310">
